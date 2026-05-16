@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gabarito - Planos e Preços</title>
+  <style>
+    /* 1. Reset e Box Model */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #f3f4f6; /* Fundo cinza claro suave */
+      color: #1f2937;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 60px 20px;
+      min-height: 100vh;
+    }
+
+    /* Cabeçalho */
+    .cabecalho {
+      text-align: center;
+      margin-bottom: 50px;
+    }
+
+    .cabecalho h1 {
+      font-size: 2.5rem;
+      color: #111827;
+      margin-bottom: 10px;
+    }
+
+    .cabecalho p {
+      color: #6b7280;
+      font-size: 1.1rem;
+    }
+
+    /* 2. Container Flexbox para os Cards */
+    .container-planos {
+      display: flex;
+      flex-direction: column; /* Começa em coluna no mobile */
+      gap: 30px;
+      width: 100%;
+      max-width: 1000px;
+      align-items: center; /* Centraliza no eixo cruzado para fazer o 'scale' funcionar bem */
+    }
+
+    /* Media query para colocar lado a lado no desktop */
+    @media (min-width: 768px) {
+      .container-planos {
+        flex-direction: row;
+        justify-content: center;
+        align-items: stretch; /* Faz os cards terem a mesma altura */
+      }
+    }
+
+    /* 3. Estilo dos Cards */
+    .card {
+      background-color: #ffffff;
+      border-radius: 16px;
+      padding: 40px 30px;
+      width: 100%;
+      max-width: 320px;
+      text-align: center;
+      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+      display: flex;
+      flex-direction: column; /* Para jogar o botão lá pro fundo */
+      position: relative; /* Necessário para posicionar a etiqueta absoluta depois (opcional) */
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+    }
+
+    .card h2 {
+      font-size: 1.5rem;
+      font-weight: 600;
+      margin-bottom: 15px;
+      color: #374151;
+    }
+
+    .preco {
+      font-size: 2.5rem;
+      font-weight: 800;
+      margin-bottom: 30px;
+      color: #111827;
+    }
+
+    .preco span {
+      font-size: 1rem;
+      font-weight: 500;
+      color: #6b7280;
+    }
+
+    /* 4. Limpando a Lista */
+    .recursos {
+      list-style: none; /* Remove as bolinhas */
+      margin-bottom: 40px;
+      flex-grow: 1; /* Empurra o botão para baixo */
+    }
+
+    .recursos li {
+      padding: 12px 0;
+      border-bottom: 1px solid #e5e7eb;
+      color: #4b5563;
+    }
+
+    .recursos li:last-child {
+      border-bottom: none;
+    }
+
+    /* Botões */
+    .btn {
+      display: block;
+      padding: 15px 0;
+      background-color: #f3f4f6;
+      color: #374151;
+      text-decoration: none;
+      font-weight: bold;
+      border-radius: 8px;
+      transition: background-color 0.2s;
+    }
+
+    .btn:hover {
+      background-color: #e5e7eb;
+    }
+
+    /* 5. O Card Destaque */
+    .destaque {
+      border: 2px solid #6366f1; /* Borda roxa/azul */
+      transform: scale(1.05); /* Deixa o card um pouco maior */
+      box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+      z-index: 10; /* Garante que fique visualmente "na frente" dos outros */
+    }
+
+    .destaque:hover {
+      transform: scale(1.05) translateY(-5px); /* Mantém o scale no hover */
+    }
+
+    .etiqueta {
+      position: absolute;
+      top: -15px;
+      left: 50%;
+      transform: translateX(-50%);
+      background-color: #6366f1;
+      color: white;
+      padding: 5px 15px;
+      border-radius: 20px;
+      font-size: 0.85rem;
+      font-weight: bold;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .btn-destaque {
+      background-color: #6366f1;
+      color: white;
+    }
+
+    .btn-destaque:hover {
+      background-color: #4f46e5;
+    }
+  </style>
+</head>
+<body>
+
+  <header class="cabecalho">
+    <h1>Escolha o plano ideal para você</h1>
+    <p>Cancele a qualquer momento. Sem taxas ocultas.</p>
+  </header>
+
+  <main class="container-planos">
+    
+    <!-- Card 1: Básico -->
+    <div class="card">
+      <h2>Básico</h2>
+      <p class="preco">R$ 29<span>/mês</span></p>
+      <ul class="recursos">
+        <li>1 Usuário</li>
+        <li>5GB de Armazenamento</li>
+        <li>Suporte por E-mail</li>
+      </ul>
+      <a href="#" class="btn">Assinar Básico</a>
+    </div>
+
+    <!-- Card 2: Destaque (Pro) -->
+    <div class="card destaque">
+      <span class="etiqueta">Mais Popular</span>
+      <h2>Pro</h2>
+      <p class="preco">R$ 59<span>/mês</span></p>
+      <ul class="recursos">
+        <li>Até 5 Usuários</li>
+        <li>50GB de Armazenamento</li>
+        <li>Suporte Prioritário 24/7</li>
+      </ul>
+      <a href="#" class="btn btn-destaque">Assinar Pro</a>
+    </div>
+
+    <!-- Card 3: Premium -->
+    <div class="card">
+      <h2>Premium</h2>
+      <p class="preco">R$ 99<span>/mês</span></p>
+      <ul class="recursos">
+        <li>Usuários Ilimitados</li>
+        <li>Armazenamento Ilimitado</li>
+        <li>Gerente de Conta Dedicado</li>
+      </ul>
+      <a href="#" class="btn">Assinar Premium</a>
+    </div>
+
+  </main>
+
+</body>
+</html>
